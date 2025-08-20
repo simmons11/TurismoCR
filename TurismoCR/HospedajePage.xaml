@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TurismoCR.HospedajePage"
+             Title="Hospedaje"
+             BackgroundColor="{StaticResource PageBackground}">
+
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PrimaryColor">#819A91</Color>
+            <Color x:Key="AccentColor">#3E5F44</Color>
+            <Color x:Key="CardBackground">#D1D8BE</Color>
+            <Color x:Key="PageBackground">#F4EBD0</Color>
+            <Color x:Key="TextDark">#3E5F44</Color>
+            <Color x:Key="TextLight">#E0E0E0</Color>
+            <Color x:Key="HighlightColor">#E76F51</Color>
+            <Color x:Key="SecondaryColor">#2A9D8F</Color>
+
+            <OnPlatform x:Key="MainFont" x:TypeArguments="x:String">
+                <On Platform="Android" Value="Poppins" />
+                <On Platform="iOS" Value="Poppins" />
+            </OnPlatform>
+
+            <Style x:Key="TitleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+                <Setter Property="FontFamily" Value="Poppins" />
+                <Setter Property="FontSize" Value="21" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,8" />
+            </Style>
+
+            <Style x:Key="SectionLabel" TargetType="Label" BasedOn="{StaticResource TitleLabel}">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{StaticResource AccentColor}" />
+            </Style>
+
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="Poppins" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="Margin" Value="4" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- Título -->
+            <Label Text="ALOJAMIENTO EN CAHUITA" Style="{StaticResource SectionLabel}" />
+            <Label Text="HOTELES DESTACADOS" Style="{StaticResource TitleLabel}" />
+
+            <!-- Descripción general -->
+            <Label Text="Explore opciones de hospedaje que combinan confort y naturaleza. A continuación, encontrará una selección de hoteles recomendados."
+                   FontFamily="{StaticResource MainFont}"
+                   TextColor="{StaticResource TextDark}"
+                   FontSize="16"
+                   LineHeight="1.4"/>
+
+            <!-- Hotel 1 -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" CornerRadius="12" Padding="10" Margin="0,10">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="hotel1.jpg" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                    <VerticalStackLayout>
+                        <Label Text="🏨 Hotel Los Cielos Del Caribe"
+                               FontSize="18"
+                               FontFamily="{StaticResource MainFont}"
+                               TextColor="{StaticResource TextDark}"
+                               FontAttributes="Bold"/>
+                        <Label Text="Hotel Los Cielos Del Caribe está en Cahuita, a 12 min a pie de Playa Blanca, y dispone de alojamiento con piscina al aire &#x0a; libre, parking privado gratis, jardín y zona de barbacoa" 
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"
+                               FontFamily="{StaticResource MainFont}"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Hotel 2 -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" CornerRadius="12" Padding="10" Margin="0,10">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="hotel2.jpg" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                    <VerticalStackLayout>
+                        <Label Text="🌿 Ciudad Perdida EcoLodge"
+                               FontSize="18"
+                               FontFamily="{StaticResource MainFont}"
+                               TextColor="{StaticResource TextDark}"
+                               FontAttributes="Bold"/>
+                        <Label Text="Ciudad Perdida EcoLodge está en Cahuita, a 6 min a pie de Playa Blanca, y dispone de alojamiento con piscina al aire libre,&#x0a; parking privado gratis, jardín y terraza.."
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"
+                               FontFamily="{StaticResource MainFont}"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Hotel 3 -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" CornerRadius="12" Padding="10" Margin="0,10">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="hotel3.jpg" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                    <VerticalStackLayout>
+                        <Label Text="🏝 Puerto Vargas Lodge"
+                               FontSize="18"
+                               FontFamily="{StaticResource MainFont}"
+                               TextColor="{StaticResource TextDark}"
+                               FontAttributes="Bold"/>
+                        <Label Text="Puerto Vargas lodge está en Cahuita, a 13 km de Jaguar Rescue Center, y ofrece vistas al jardín. Hay piscina de temporada&#x0a;al aire libre, wifi gratis y parking privado gratis."
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"
+                               FontFamily="{StaticResource MainFont}"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Hotel 4 -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" CornerRadius="12" Padding="10" Margin="0,10">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="hotel4.jpg" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                    <VerticalStackLayout>
+                        <Label Text="🏖 Villa del Mar Hotel Boutique"
+                               FontSize="18"
+                               FontFamily="{StaticResource MainFont}"
+                               TextColor="{StaticResource TextDark}"
+                               FontAttributes="Bold"/>
+                        <Label Text="Villa del Mar Hotel Boutique se encuentra en Cahuita, a 2 min a pie de Playa Blanca, y ofrece alojamiento con piscina al aire libre,&#x0a; parking privado gratis y bar."
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"
+                               FontFamily="{StaticResource MainFont}"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Hotel 5 -->
+            <Frame BackgroundColor="{StaticResource CardBackground}" CornerRadius="12" Padding="10" Margin="0,10">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="hotel5.jpg" WidthRequest="100" HeightRequest="100" Aspect="AspectFill" />
+                    <VerticalStackLayout>
+                        <Label Text="🌸 Hotel Boutique La Casa de las Flores"
+                               FontSize="18"
+                               FontFamily="{StaticResource MainFont}"
+                               TextColor="{StaticResource TextDark}"
+                               FontAttributes="Bold"/>
+                        <Label Text="El Hotel La Casa de las Flores se encuentra en Cahuita, a solo 230 metros de la terminal de autobuses y del centro comercial.&#x0a;Ofrece un desayuno continental gratuito y conexión Wi-Fi gratuita."
+                               FontSize="14"
+                               TextColor="{StaticResource TextDark}"
+                               FontFamily="{StaticResource MainFont}"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

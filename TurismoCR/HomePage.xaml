@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TurismoCR.HomePage"
+    
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <!-- Recursos y estilos -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Paleta Caribe Natural -->
+            <Color x:Key="PrimaryColor">#819A91</Color>
+            <Color x:Key="AccentColor">#3E5F44</Color>
+            <Color x:Key="CardBackground">#D1D8BE</Color>
+            <Color x:Key="PageBackground">#F4EBD0</Color>
+            <Color x:Key="TextDark">#3E5F44</Color>
+            <Color x:Key="TextLight">#E0E0E0</Color>
+            <Color x:Key="HighlightColor">#E76F51</Color>
+            <Color x:Key="SecondaryColor">#2A9D8F</Color>
+
+            <!-- Fuente principal -->
+            <OnPlatform x:Key="MainFont" x:TypeArguments="x:String">
+                <On Platform="Android" Value="Poppins" />
+                <On Platform="iOS" Value="Poppins" />
+            </OnPlatform>
+
+            <!-- Estilos de Label -->
+            <Style x:Key="TitleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+                <Setter Property="FontFamily" Value="Poppins" />
+                <Setter Property="FontSize" Value="21" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="HorizontalTextAlignment" Value="Center" />
+                <Setter Property="Margin" Value="0,8" />
+            </Style>
+
+            <Style x:Key="SectionLabel" TargetType="Label" BasedOn="{StaticResource TitleLabel}">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{StaticResource AccentColor}" />
+            </Style>
+
+            <!-- Estilo de botón principal -->
+            <Style x:Key="PrimaryButton" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="FontFamily" Value="Poppins" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="Margin" Value="4" />
+            </Style>
+
+            <!-- Estilo de Picker -->
+            <Style x:Key="StyledPicker" TargetType="Picker">
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+                <Setter Property="FontFamily" Value="{StaticResource MainFont}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="Margin" Value="0,0,0,12" />
+                <Setter Property="HeightRequest" Value="48" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- Arreglo del ScrollView y Grid correctamente anidados -->
+    <ScrollView x:Name="mainScroll">
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Carrusel tipo banner -->
+            <VerticalStackLayout Grid.Row="0" Spacing="0" Padding="0">
+                <CarouselView
+                    x:Name="caruselview"
+                    HeightRequest="400"
+                    Loop="false"
+                    IndicatorView="indicatorView"
+                    HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand"
+                    Margin="0">
+
+                    <CarouselView.ItemsSource>
+                        <x:Array Type="{x:Type FileImageSource}">
+                            <FileImageSource File="playa.jpg" />
+                            <FileImageSource File="village.jpg" />
+                        </x:Array>
+                    </CarouselView.ItemsSource>
+
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate>
+                            <Image
+                                Aspect="AspectFill"
+                                Source="{Binding .}"
+                                HorizontalOptions="FillAndExpand"
+                                VerticalOptions="FillAndExpand" />
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+
+                <!-- Indicadores -->
+                <IndicatorView
+                    x:Name="indicatorView"
+                    IndicatorColor="LightGray"
+                    SelectedIndicatorColor="DarkGray"
+                    HorizontalOptions="Center"
+                    Margin="0,8" />
+            </VerticalStackLayout>
+
+            <!-- Contenido scrollable -->
+            <VerticalStackLayout Grid.Row="1" Padding="24" Spacing="20" BackgroundColor="{StaticResource PageBackground}">
+
+                <!-- Sección de planificación -->
+                <Label Text="PLANIFIQUE SU VIAJE" Style="{StaticResource SectionLabel}" />
+                <Label Text="A CAHUITA, LIMÓN" Style="{StaticResource TitleLabel}" />
+
+                <!-- Botones -->
+                <Grid ColumnSpacing="8" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Button Text="Historia" Style="{StaticResource PrimaryButton}" Clicked="OnHistoriaClicked" />
+                    <Button Text="Lugares" Grid.Column="1" Style="{StaticResource PrimaryButton}" Clicked="OnLugaresClicked"/>
+                    <Button Text="Restaurantes" Grid.Row="1" Style="{StaticResource PrimaryButton}" Clicked="oNRestaurantesCLicked" />
+                    <Button Text="Hoteles" Grid.Row="1" Grid.Column="1" Style="{StaticResource PrimaryButton}" Clicked="OnHotelesClicked"/>
+                </Grid>
+
+                <!-- Picker -->
+                <Label Text="ITINERARIOS" Style="{StaticResource SectionLabel}" />
+                <Picker Title="Actividades que se aproximan" Style="{StaticResource StyledPicker}">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>1 Día</x:String>
+                            <x:String>2-3 Días</x:String>
+                            <x:String>4+ Días</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <!-- Botón de ayuda -->
+                <Button Text="AYUDA CON SU VIAJE" Style="{StaticResource PrimaryButton}" BackgroundColor="{StaticResource AccentColor}" />
+
+
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
